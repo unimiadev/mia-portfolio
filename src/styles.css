@@ -58,13 +58,27 @@ button, summary { cursor: pointer; }
 .contact-sheet::before { left: -.55rem; }
 .contact-sheet::after { left: calc(100% + .55rem); }
 .project { min-width: 0; padding: clamp(.95rem, 1.7vw, 1.65rem); }
-.project-featured { grid-row: span 2; border-right: 1px solid var(--rule); }
-.project:last-child { border-top: 1px solid var(--rule); }
+@media (min-width: 641px) {
+  .contact-sheet { grid-auto-rows: 1fr; }
+  .project-featured { grid-column: 1; grid-row: 1 / span 3; border-right: 1px solid var(--rule); }
+  .project:not(.project-featured) {
+    grid-column: 2;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+    align-items: center;
+    gap: clamp(.5rem, 1vw, 1rem);
+    padding: clamp(.65rem, 1.2vw, 1.2rem);
+  }
+  .project:not(.project-featured) .project-heading { flex-direction: column; }
+  .project:not(.project-featured) h3 { font-size: clamp(1rem, 1.6vw, 1.6rem); }
+  .project:not(.project-featured) .devices { margin: 0; }
+  .project:not(.project-featured) + .project { border-top: 1px solid var(--rule); }
+}
 .project-heading { position: relative; display: flex; gap: .6rem; justify-content: space-between; align-items: flex-start; list-style: none; padding-left: .72rem; }
 .project-heading::-webkit-details-marker { display: none; }
 .project-heading::before { content: ""; position: absolute; left: 0; top: .16rem; bottom: .06rem; width: .24rem; background: var(--red); }
 .project h3 { font-size: clamp(1.25rem, 2.45vw, 2.55rem); font-weight: 840; line-height: 1.04; letter-spacing: -.04em; }
-.project-featured h3 { font-size: clamp(1.65rem, 3.85vw, 3.9rem); }
+.project-featured h3 { font-size: clamp(1.75rem, 3.85vw, 3.9rem); }
 .project-heading p { margin-top: .28rem; color: var(--muted); font-size: clamp(.78rem, 1.1vw, 1rem); }
 .project-arrow { color: var(--red); padding: .15rem; transition: transform 180ms ease-out; }
 .project:hover .project-arrow { transform: translate(2px, -2px); }
@@ -133,7 +147,7 @@ button, summary { cursor: pointer; }
   .contact-sheet::before { left: -.35rem; }
   .contact-sheet::after { left: calc(100% + .35rem); }
   .project { padding: 1rem 0 1.2rem; }
-  .project-featured { grid-row: auto; border-right: 0; }
+  .project:not(.project-featured) .devices { width: 85%; }
   .project + .project { border-top: 1px solid var(--rule); }
 }
 @media (prefers-reduced-motion: reduce) {

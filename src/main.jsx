@@ -18,6 +18,15 @@ const educationStack = [
 ]
 const projects = [
   {
+    id: 'bango-kings', name: 'Bangô King’s', web: 'bango-kings-web.png',
+    description: {
+      en: 'An interactive website inspired by a burger restaurant in Soledade, Brazil. I modeled its signature burger ingredient by ingredient in Three.js. As visitors scroll through the menu and the restaurant’s story, the layers separate and come back together.',
+      pt: 'Um site interativo inspirado em uma hamburgueria de Soledade (RS). Modelei o hambúrguer tradicional da casa ingrediente por ingrediente em Three.js. Conforme a pessoa rola a página para conhecer o cardápio e a história do Bangô, as camadas se separam e voltam a se encaixar.',
+    },
+    stack: [['Web', 'React · Tailwind CSS · Vite'], ['3D', 'Three.js']],
+    url: 'https://bangokings.vercel.app/',
+  },
+  {
     id: 'hidden-gems', name: 'Hidden Gems Music', web: 'hiddengems.png',
     description: {
       en: 'Start with an artist you love and choose how small an audience you want to explore. Hidden Gems finds up to five lesser-known artists from the same scene, explains each match, and takes you straight to their music on Spotify.',
@@ -167,13 +176,13 @@ function Work({ language, t }) {
       </div>
     </article> : <>
       <div className="contact-sheet grid">
-        {projects.map((project,i)=><article key={project.id} className={'project'+(i===0?' project-featured':'')}>
+        {projects.map(project=><article key={project.id} className={project.id === 'bango-kings' ? 'project project-featured' : 'project'}>
           <div className="project-heading">
             <div><h3><button id={'open-'+project.id} onClick={e=>changeProject(project,e.detail>0)} aria-label={t.projectDetails+' — '+project.name}><span className="project-name">{project.name}</span></button></h3>
               <p>{project.mobile ? 'Web / Flutter · Mobile' : 'React · Web'}</p></div>
             <span className="project-arrow"><Arrow diagonal /></span>
           </div>
-          <div data-device={project.id}><Devices project={project} t={t} featured={i===0} /></div>
+          <div data-device={project.id}><Devices project={project} t={t} /></div>
         </article>)}
       </div>
       <div className="more-projects">
